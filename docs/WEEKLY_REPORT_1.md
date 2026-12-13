@@ -4,7 +4,7 @@ This week, I completed the following tasks:
 
 - Introduced and explained the standard matrix multiplication method and its limitations in programming.
 - Introduced and explained Strassen's algorithm.
-- Built a plan map to write the program and executed test cases.
+- Built a plan map to write the program and planned test cases.
 - Hand-traced a small example using both the standard method and Strassen's algorithm.
 
 ---
