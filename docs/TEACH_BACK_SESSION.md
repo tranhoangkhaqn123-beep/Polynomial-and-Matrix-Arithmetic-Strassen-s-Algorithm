@@ -33,3 +33,19 @@ I am in agreement with and quite satisfied with the suggestions Gemini provided 
 Phần lớn những nội dung em viết bằng tiếng Việt sau đó nhờ Google Translate chuyển sang tiếng Anh giúp. Về việc tại sao một số commit không có verified badge là vì em đã sử dụng lệnh git push origin main trong terminal của Visual Studio Code thay vì edit this file và commit trực tiếp ngay trên github, có lẽ điều này đã làm mất cái badge này.
 
 Tuần sau, em sẽ bắt đầu viết chương trình dựa trên plan đã thể hiện trong tuần này.
+
+
+## WEEK 2
+
+This week, I established the program's foundation, consisting of four main modules. I also executed "Testcase 1," comparing the program's output (Testcase_1_Output.png) against the results from the small hand-trace example prepared last week (Small_Hand_Trace.png). Detailed explanations of the code within each module can be found in WEEKLY_REPORT_2.md.
+
+Specifically, regarding Module 1, I introduced a function not mentioned in last week's report: `int next_power_of_two(int n)`. This function is used when dealing with a square matrix whose dimension, k, is not a power of two (i.e., it does not satisfy 2^n = k for some natural number n). It allows the program to determine the nearest valid dimension required to perform the `pad_matrix` operation.
+
+**Prompt**
+- Dựa vào WEEKLY_REPORT_1.md này, hãy giúp tôi xây dựng Module 1: Matrix_Utilities
+- Giải thích giúp tôi mục đích của việc sử dụng hàm int next_power_of_two
+- Hãy giúp tôi xây dựng Module 3: Strassen_Multiply
+- Thuật toán Strassen có một chút sai sót, bạn hãy kiểm tra bản sửa lại của tôi xem đã đúng chưa?
+
+**SV check lại**
+Aside from a few issues regarding libraries and a slight error in the formula for the Strassen algorithm, I am very satisfied with the assistance the AI ​​provided me this week. It helped with writing code—specifically by clearly and accurately defining the edge cases for program termination—and provided an exceptionally clear and detailed explanation of the purpose of `next_power_of_two`. This was instrumental in helping me verify my program after I made some corrections to the Strassen algorithm.
