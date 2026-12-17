@@ -90,3 +90,5 @@ This week, I utilized AI assistance to develop the code for Module 1 and Module 
 - Commit ee4f66d: Fixed an error in Module_3: On line 74, change sub_matrix to add_matrix in the calculation of C11 (Dec 17, 2026, 13:58)(the latest version of Module 3)
 - Commit 4da1c27: Complete main.c with Testcase 1 (Dec 17, 2026, 14:20)
 - Commit be83ebe: Add an image of Testcase 1 output for comparison  with hand-trace example in WEEK 1 (Dec 17, 2026, 14:27)
+
+In week 3, I will conduct test runs using matrices of sizes 64, 128, 256, 512, and 1024 to determine the actual crossover point, test edge and special cases, and compare the performance of cache reuse versus dynamic allocation at each level of recursion.
