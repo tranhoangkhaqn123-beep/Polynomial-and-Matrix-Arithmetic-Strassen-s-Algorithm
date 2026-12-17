@@ -71,7 +71,7 @@ static void strassen_recursive(const double *A, int sizeA, const double* B, int 
     //C11 = M1 + M4 - M5 + M7
     add_matrix(M1, half, M4, half, T1, half, half);
     sub_matrix(T1, half, M5, half, T2, half, half);
-    sub_matrix(T2, half, M7, half, C11, sizeC, half);
+    add_matrix(T2, half, M7, half, C11, sizeC, half);
     
     //C12 = M3 + M5
     add_matrix(M3, half, M5, half, C12, sizeC, half);
