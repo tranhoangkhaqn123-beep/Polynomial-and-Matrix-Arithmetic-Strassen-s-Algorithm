@@ -1,6 +1,6 @@
 #include "Strassen_Multiply.h"
-#include "Matrix_Utilities.h"
-#include "Schoolbook_Multiply.h"
+#include "../Module_1/Matrix_Utilities.h"
+#include "../Module_2/Schoolbook_Multiply.h"
 #include <stdio.h>
 #include <stdlib.h>
 //Internal recursive function
@@ -55,7 +55,7 @@ static void strassen_recursive(const double *A, int sizeA, const double* B, int 
     strassen_recursive(A22, sizeA, T1, half, M4, half, half, cutoff);
 
     //M5 = (A11 + A12) * B22
-    add_matrix(A11, sizeA, A22, sizeA, T1, half, half);
+    add_matrix(A11, sizeA, A12, sizeA, T1, half, half);
     strassen_recursive(T1, half, B22, sizeB, M5, half, half, cutoff);
 
     //M6 = (A21 - A11) * (B11 + B12)
@@ -82,7 +82,7 @@ static void strassen_recursive(const double *A, int sizeA, const double* B, int 
     //C22 = M1 - M2 + M3 + M6
     sub_matrix(M1, half, M2, half, T1, half, half);
     add_matrix(T1, half, M3, half, T2, half, half);
-    sub_matrix(T2, half, M6, half, C22, sizeC, half);
+    add_matrix(T2, half, M6, half, C22, sizeC, half);
 
     free_matrix(M1); free_matrix(M4); free_matrix(M7);
     free_matrix(M2); free_matrix(M5); free_matrix(T1);
