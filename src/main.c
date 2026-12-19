@@ -27,7 +27,14 @@ static void print_matrix(const char* title, const double* M, int n) {
 
 
 int main() {
-    int n;
+    int n, testcase;
+    printf("UNIT TEST\n");
+    printf("Testcase 1: Comparison with hand-trace\n");
+    printf("Testcase 2: Edge, special cases\n");
+    printf("Testcase 3: Large scale input\n");
+    printf("Testcase 4: Benchmark\n");
+    printf("Enter the testcase: ");
+    scanf("%d", &testcase);
     printf("Enter the dimensions of the square matrix n: ");
     if (scanf("%d", &n) != 1 || n <= 0) {
         printf("Not valid!\n");
@@ -46,13 +53,26 @@ int main() {
     double* C_strassen = Strassen_Multiply(A, B, n, cutoff);
 
     //Testcase 1
-    printf("TESTCASE 1\n");
-    print_matrix("Schoolbook result: ", C_school, n);
-    print_matrix("Strassen result: ", C_strassen, n);
+    if (testcase == 1) {
+        printf("TESTCASE 1\n");
+        print_matrix("Schoolbook result: ", C_school, n);
+        print_matrix("Strassen result: ", C_strassen, n);
 
-    free_matrix(A);
-    free_matrix(B);
-    free_matrix(C_school);
-    free_matrix(C_strassen);
-    return 0;
+        free_matrix(A);
+        free_matrix(B);
+        free_matrix(C_school);
+        free_matrix(C_strassen);
+        return 0;
+    }
+    if (testcase == 2) {
+        printf("TESTCASE 2\n");
+        print_matrix("Schoolbook result: ", C_school, n);
+        print_matrix("Strassen result: ", C_strassen, n);
+
+        free_matrix(A);
+        free_matrix(B);
+        free_matrix(C_school);
+        free_matrix(C_strassen);
+        return 0;
+    }
 }
