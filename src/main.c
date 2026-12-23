@@ -125,7 +125,7 @@ int main() {
         Schoolbook_Multiply(A, n, B, n, C_school, n, n);
         double* C_strassen = Strassen_Multiply(A, B, n, cutoff);
         double max_diff = max_abs_diff(C_school, C_strassen, n);
-        
+
         printf("Max absolute difference: %.2e\n", max_diff);
         printf("Status: %s (tolerance = %.2e)\n", (max_diff <= EPS) ? "PASS" : "FAIL", EPS);
     
@@ -137,4 +137,47 @@ int main() {
     }
     
     //Testcase 4
+    if (testcase == 4) {
+        int sizes[] = {64, 128, 256, 512, 1024};
+        int num_sizes = sizeof(sizes) / sizeof(sizes[0]);
+        int bench_cutoff = 64;
+        srand(42);
+
+        printf("Testcase 4: \n");
+        printf("------------------------------------------------------------------\n");
+        printf("%-8s | %-15s | %-15s | %-10s\n", "Size (n)", "Schoolbook (s)", "Strassen (s)", "Speedup");
+        printf("------------------------------------------------------------------\n");
+    
+        for (int k = 0; k < num_sizes; k++) {
+            int sz = sizes[k];
+            double* A = allocate_matrix(sz);
+            double* B = allocate_matrix(sz);
+            double* C_school = allocate_matrix(sz);
+
+            random_matrix(A, sz);
+            random_matrix(B, sz);
+
+            //Schoolbook time
+            clock_t start = clock();
+            Schoolbook_Multiply(A, sz, B, sz, C_school, sz, sz);
+            clock_t end = clock();
+            double time_school = (double)(end - start) / CLOCKS_PER_SEC;
+        
+            //Strassen time
+            start = clock();
+            double* C_strassen = Strassen_Multiply(A, B, sz, bench_cutoff);
+            end = clock();
+            double time_strassen = (double)(end - start) / CLOCKS_PER_SEC;
+
+            double speedup = (time_strassen > 0.0) ? (time_school / time_strassen) : 0.0;
+            printf("%-8d | %-15.6f | %-15.6f | %-9.2f\n", sz, time_school, time_strassen, speedup);
+        
+            free_matrix(A);
+            free_matrix(B);
+            free_matrix(C_school);
+            free_matrix(C_strassen);
+        }
+        printf("------------------------------------------------------------------\n");
+        return 0;
+    }
 }
