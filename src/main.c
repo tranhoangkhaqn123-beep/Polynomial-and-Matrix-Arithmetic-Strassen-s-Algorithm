@@ -5,6 +5,7 @@
 #include <stdlib.h>
 #include <time.h>
 #include <math.h>
+#include <windows.h>
 #define EPS 1e-6
 //Input
 static void input_matrix(const char* name, double* M, int n) {
@@ -45,6 +46,13 @@ static double max_abs_diff(const double *X, const double *Y, int n) {
     return max_diff;
 }
 
+//Timer
+static double get_time_sec(void) {
+    LARGE_INTEGER freq, counter;
+    QueryPerformanceFrequency(&freq);
+    QueryPerformanceCounter(&counter);
+    return (double)counter.QuadPart / (double)freq.QuadPart;
+}
 
 
 int main() {
@@ -139,17 +147,19 @@ int main() {
     //Testcase 4
     if (testcase == 4) {
         int sizes[] = {64, 128, 256, 512, 1024};
+        int repeats[] = {20, 10, 5, 3, 3};
         int num_sizes = sizeof(sizes) / sizeof(sizes[0]);
         int bench_cutoff = 64;
         srand(42);
 
         printf("Testcase 4: \n");
         printf("------------------------------------------------------------------\n");
-        printf("%-8s | %-15s | %-15s | %-10s\n", "Size (n)", "Schoolbook (s)", "Strassen (s)", "Speedup");
-        printf("------------------------------------------------------------------\n");
+        printf("%-8s | %-5s | %-14s | %-14s | %-9s | %-10s\n", "Size (n)", "Runs", "Schoolbook (s)", "Strassen (s)", "Speedup", "Faster");
+        printf("---------------------------------------------------------------------------\n");
     
         for (int k = 0; k < num_sizes; k++) {
             int sz = sizes[k];
+            int runs = repeats[k];
             double* A = allocate_matrix(sz);
             double* B = allocate_matrix(sz);
             double* C_school = allocate_matrix(sz);
@@ -157,27 +167,45 @@ int main() {
             random_matrix(A, sz);
             random_matrix(B, sz);
 
-            //Schoolbook time
-            clock_t start = clock();
+            // Warmup 1 lan de on dinh cache truoc khi do
             Schoolbook_Multiply(A, sz, B, sz, C_school, sz, sz);
-            clock_t end = clock();
-            double time_school = (double)(end - start) / CLOCKS_PER_SEC;
-        
-            //Strassen time
-            start = clock();
-            double* C_strassen = Strassen_Multiply(A, B, sz, bench_cutoff);
-            end = clock();
-            double time_strassen = (double)(end - start) / CLOCKS_PER_SEC;
+            double* warmup = Strassen_Multiply(A, B, sz, bench_cutoff);
+            free_matrix(warmup);
+
+            // Do thoi gian trung binh Schoolbook
+            double total_school = 0.0;
+            for (int r = 0; r < runs; r++) {
+                double t0 = get_time_sec();
+                Schoolbook_Multiply(A, sz, B, sz, C_school, sz, sz);
+                double t1 = get_time_sec();
+                total_school += (t1 - t0);
+            }
+            double time_school = total_school / runs;
+
+            // Do thoi gian trung binh Strassen
+            double total_strassen = 0.0;
+            for (int r = 0; r < runs; r++) {
+                double t0 = get_time_sec();
+                double* C_strassen = Strassen_Multiply(A, B, sz, bench_cutoff);
+                double t1 = get_time_sec();
+                total_strassen += (t1 - t0);
+                free_matrix(C_strassen);
+            }
+            double time_strassen = total_strassen / runs;
 
             double speedup = (time_strassen > 0.0) ? (time_school / time_strassen) : 0.0;
-            printf("%-8d | %-15.6f | %-15.6f | %-9.2f\n", sz, time_school, time_strassen, speedup);
-        
+            char speedup_str[16];
+            snprintf(speedup_str, sizeof(speedup_str), "%.2fx", speedup);
+
+            const char* faster = (time_strassen < time_school) ? "Strassen" : (time_school < time_strassen) ? "Schoolbook" : "Tie";
+
+            printf("%-8d | %-5d | %-14.6f | %-14.6f | %-9s | %-10s\n", sz, runs, time_school, time_strassen, speedup_str, faster);
+
             free_matrix(A);
             free_matrix(B);
             free_matrix(C_school);
-            free_matrix(C_strassen);
         }
-        printf("------------------------------------------------------------------\n");
+        printf("-------------------------------------------------------------------------\n");
         return 0;
     }
 }
