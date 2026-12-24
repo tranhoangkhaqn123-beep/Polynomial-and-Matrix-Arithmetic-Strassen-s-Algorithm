@@ -49,3 +49,41 @@ Specifically, regarding Module 1, I introduced a function not mentioned in last 
 
 **SV check lại**
 Aside from a few issues regarding libraries and a slight error in the formula for the Strassen algorithm, I am very satisfied with the assistance the AI ​​provided me this week. It helped with writing code—specifically by clearly and accurately defining the edge cases for program termination—and provided an exceptionally clear and detailed explanation of the purpose of `next_power_of_two`. This was instrumental in helping me verify my program after I made some corrections to the Strassen algorithm.
+
+
+## WEEK 3
+
+This week, I have done:
+- Complete all four test cases (Update Testcase 1: provide fixed input data as hand-trace and build Testcase 2, 3 and 4).
+- Determine the actual crossover point.
+A more detailed explanation regarding the purpose and construction process for each test case has been provided in "WEEKLY_REPORT_3.md".
+
+### Benchmark Measurements (bench_cutoff = 64)
+
+| Size (n) | Runs | Schoolbook (s) | Strassen (s) | Speedup | Faster |
+| :---: | :---: | :---: | :---: | :---: | :--- |
+| 64 | 20 | 0.000113 | 0.000149 | 0.75x | Schoolbook |
+| 128 | 10 | 0.000771 | 0.001019 | 0.76x | Schoolbook |
+| 256 | 5 | 0.005943 | 0.005994 | 0.99x | Schoolbook |
+| 512 | 3 | 0.048576 | 0.044484 | 1.09x | Strassen |
+| 1024 | 3 | 0.493340 | 0.374602 | 1.32x | Strassen |
+
+From these measurements, the empirical crossover point for my implementation (bench_cutoff = 64) lies in the range 256 < n <= 512: Schoolbook_Multiply is faster at n = 64 and 128, nearly tied at n = 256 (0.99x), and Strassen_Multiply clearly pulls ahead starting at n = 512 (1.09x) and n = 1024 (1.32x).
+
+### Explanation of Surprises
+
+What surprised me most this week happened when I changed cutoff from 64 to 512: after seeing Strassen win starting at n = 512, I tried setting cutoff = 512, and the results changed immediately—at n = 512 Strassen no longer stood out clearly, at n = 256 it occasionally looked slightly faster, and only at n = 1024 did it win clearly. Through checking if (n <= cutoff) in Strassen_Multiply.c, I understood why: raising cutoff = 512 makes every input with n <= 512 fall straight back to Schoolbook_Multiply (so n = 512 runs the same algorithm as the baseline, and occasional tiny wins at n = 256 are just OS/CPU timing noise). That taught me to separate the two questions: fix cutoff = 64 while varying n to find the crossover point, rather than changing cutoff and expecting the same crossover table.
+
+**Prompt**
+
+- Hãy giúp tôi random ma trận để thực hiện Testcase 3, đồng thời có cách nào để in ra output một cách hợp lý vi ma trận có kích thước lớn để in ra và so sánh thì khá khó khăn.
+- Hãy giúp tôi tiến hành thực hiện Testcase 4: Benchmark.
+- Tại sao không để cutoff = 128 hay 32, Strassen bắt đầu nhanh hơn Schoolbook khi n > 256 tại sao không để cutoff bằng khoảng đó?
+- Theo ảnh output này, kiểm tra xem crossover point sẽ nằm trong khoảng 256 -> 512 đúng chứ
+
+**AI tạo ra**
+
+Gemini has been a great help to me this week in continuing to run test cases for the program; it provided thorough explanations for why specific cutoff values ​​were chosen, while also assisting with program testing and the determination of the crossover point.
+
+**SV check lại**
+I am in agreement with and quite satisfied with the suggestions Gemini provided this week. It helped me build `Testcase 3` by generating random floating-point matrices and using `max_abs_diff` with a tolerance of `EPS = 1e-6` (`PASS`/`FAIL`), which is much more practical than printing and comparing large matrices element by element. It also helped me design `Testcase 4: Benchmark` using `QueryPerformanceCounter`, warmup runs, `srand(42)`, and variable repetition counts (`20, 10, 5, 3, 3`) to reduce timing noise. Additionally, Gemini gave a clear explanation of why `bench_cutoff = 64` is kept fixed when surveying the crossover point (instead of setting it to `32`, `128`, or higher) and helped me verify from the benchmark output table that the empirical crossover point lies in the range `256 < n <= 512` (with Strassen overtaking Schoolbook starting at `n = 512` with `1.09x` and reaching `1.32x` at `n = 1024`).
