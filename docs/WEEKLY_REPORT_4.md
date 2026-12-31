@@ -5,7 +5,7 @@
 - Prepared 10 defense Q&As and practice live code-modification walkthroughs.
 - Show personal reflection in teach-back session (TEACH_BACK_SESSION.md)
 - Updated the image of Testcase 1 (Testcase_1_Output.png)
-- Git config để commit bằng email của sinh viên
+- Configure Git to use your student email for commits
 
 # 1. 4-Week AI Usage Log
 
