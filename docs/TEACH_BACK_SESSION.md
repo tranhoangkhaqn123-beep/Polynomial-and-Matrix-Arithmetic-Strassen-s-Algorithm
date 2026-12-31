@@ -87,3 +87,35 @@ Gemini has been a great help to me this week in continuing to run test cases for
 
 **SV check lại**
 I am in agreement with and quite satisfied with the suggestions Gemini provided this week. It helped me build `Testcase 3` by generating random floating-point matrices and using `max_abs_diff` with a tolerance of `EPS = 1e-6` (`PASS`/`FAIL`), which is much more practical than printing and comparing large matrices element by element. It also helped me design `Testcase 4: Benchmark` using `QueryPerformanceCounter`, warmup runs, `srand(42)`, and variable repetition counts (`20, 10, 5, 3, 3`) to reduce timing noise. Additionally, Gemini gave a clear explanation of why `bench_cutoff = 64` is kept fixed when surveying the crossover point (instead of setting it to `32`, `128`, or higher) and helped me verify from the benchmark output table that the empirical crossover point lies in the range `256 < n <= 512` (with Strassen overtaking Schoolbook starting at `n = 512` with `1.09x` and reaching `1.32x` at `n = 1024`).
+
+## WEEK 4
+
+This week, I have done:
+- Finalize the full project report (complete complexity analysis, limitations, and final benchmark summary).
+- Complete the 4-week AI Usage Log and personal reflection.
+- Prepare 10 defense Q&As and practice live code-modification walkthroughs.
+A more detailed explanation regarding the purpose and construction process for each test case has been provided in "WEEKLY_REPORT_4.md".
+
+**Prompt**
+
+- Dựa vào báo cáo tổng kết môn OOP này của tôi, hãy rút ngắn các phần thừa lại và điều chỉnh những mục cần thiết phải thể hiện trong bài cáo cáo tổng kết cho project DSA này
+- "12 commits đều đứng tên gmail trong khi thư điện tử trong hồ sơ là 25110027@student.hcmute.edu.vn; từ tuần sau em sửa git config để commit bằng thư điện tử sinh viên". Đây là lời nhận xét của thầy tuần qua, git config là sao, bạn hãy giúp tôi thay đổi lại đúng theo yêu cầu giáo viên nhé.
+- Hãy sinh ra giúp tôi 10 câu hỏi chuẩn bị vấn đáp để tôi tự trả lời
+
+**AI tạo ra**
+
+Gemini has reviewed and summarized the OOP project, streamlining the content into seven key sections: Project Overview, Complexity Analysis, Project Structure, Test Cases and Results, How to Build and Run, Limitations, and Conclusion. Additionally, Gemini assisted in updating the Git configuration to ensure commits are associated with the student email address by using the command: git config --local user.email "25110027@student.hcmute.edu.vn". It also provided steps to verify the configuration—checking the email address with: git config user.email and reviewing the most recent commit author using: git log -1. Finally, could you please create a set of 10 questions for me to answer during the oral defense/Q&A portion
+
+**SV check lại**
+
+I am fully satisfied with the assistance AI provided me this week; I encountered no difficulties or issues whatsoever. I have completed my final project report based on the seven key sections suggested by the AI, answered the set of ten questions it generated, and verified that the commit author—following the git config adjustments—is now correctly identified using my student email address rather than my personal one.
+
+### Reflections
+
+Since this is my individual project for the Data Structures and Algorithms course, I encountered several initial challenges—understanding how to translate Strassen's mathematical formulas into working C code, deciding how to organize the program into clean modules, and choosing an efficient memory representation instead of relying on traditional 2D pointer arrays. To build a solid foundation, I broke the project down into four modules (Matrix_Utilities, Schoolbook_Multiply, Strassen_Multiply, and main.c) and improved the implementation incrementally each week. I also paid close attention to my weekly reports and teach-back materials to ensure they followed the course rubric carefully. Although getting used to the proper workflow—documenting test cases, organizing assets, managing commits on GitHub, and properly declaring AI usage—took some adjustment at first, the process became much smoother and more professional by the final week.
+
+Throughout the project, AI served as a helpful companion. It supported me from the early stages—helping me clarify concepts like the Master Theorem, design test cases, structure documentation, and debug tricky issues. However, I made sure to review and verify every suggestion carefully rather than accepting it blindly. While AI was useful for drafting ideas and outlining documentation, its outputs sometimes missed project-specific details, introduced typos, or produced verbose code that didn't match my actual folder structure or implementation. As a result, I took the initiative to test everything myself, verify edge cases (Identity, Zero, n = 0, n = 1, non-power-of-2, and all-duplicate matrices), and refine both the code and the final report so they stayed accurate, readable, and consistent with my actual results.
+
+Upon completing the Polynomial and Matrix Arithmetic: Strassen's Algorithm project, I gained many valuable insights—most notably, a practical understanding of how theoretical complexity compares to real-world performance. Seeing the empirical crossover point fall in the range 256 < n <= 512 helped me realize that a better Big-O complexity O(n^ 2.807) vs. O(n ^ 3) does not automatically mean faster execution for every input size; recursion overhead, dynamic memory allocations, padding, and cache locality matter just as much. I also became much more comfortable working with C memory management, modular design, and GitHub version control.
+
+Overall, this project was a worthwhile learning experience. The challenges, debugging sessions, and iterative revisions strengthened my critical thinking and problem-solving skills, while using AI responsibly taught me how to treat it as an assistant rather than a substitute for understanding. I am confident that the knowledge and habits I built through this project will serve as a strong foundation for my future coursework and development.
